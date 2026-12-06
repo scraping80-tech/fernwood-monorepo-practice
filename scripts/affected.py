@@ -47,7 +47,7 @@ def main():
         ],
     }
     with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-        output.write(f"matrix={json.dumps(matrix)}\nsummary={summary}\n")
+        output.write(f"matrix={json.dumps(matrix)}\nsummary={summary}\ncount={len(names)}\n")
 
 
 if __name__ == "__main__":
