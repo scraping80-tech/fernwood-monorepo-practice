@@ -12,6 +12,7 @@ jobs:
     outputs:
       matrix: ${{ steps.detect.outputs.matrix }}
       summary: ${{ steps.detect.outputs.summary }}
+      count: ${{ steps.detect.outputs.count }}
     steps:
       - uses: actions/checkout@v7
         with:
