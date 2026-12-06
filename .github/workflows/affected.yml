@@ -24,7 +24,7 @@ jobs:
         run: |
           BASE="${{ github.event.pull_request.base.sha || github.event.before }}"
           if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
-            BASE="HEAD~1"
+            BASE=$(git rev-parse --verify --quiet HEAD~1 || git hash-object -t tree /dev/null)
           fi
           python scripts/affected.py "$BASE" "$GITHUB_SHA"
       - name: Summary
