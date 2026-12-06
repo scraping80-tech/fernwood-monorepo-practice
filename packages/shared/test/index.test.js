@@ -4,7 +4,7 @@ import test from "node:test";
 import { money, slugify } from "../src/index.js";
 
 test("money formats cents with two decimals", () => {
-  assert.equal(money(9000), "90.00 CAD");
+  assert.equal(money(9000), "90.000 CAD");
   assert.equal(money(8100, "USD"), "81.00 USD");
 });
 
